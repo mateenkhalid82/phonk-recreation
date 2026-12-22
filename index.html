@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plonk: one box of blocks, endless things to make</title>
+  <meta name="description" content="Plonk makes chunky building blocks with a plus-shaped peg. Shop the sets or build something in your browser.">
+  <meta name="theme-color" content="#c9b6ff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff6424'/><path d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%23fff'/></svg>">
+</head>
+<body>
+  <a class="skip" href="#shop">Skip to the sets</a>
+  <header>
+    <a class="logo" href="#top">Plonk</a>
+    <nav aria-label="Main">
+      <button popovertarget="menu" class="bare">Shop</button><a href="#crew">Crew</a><a href="#build">Build</a><a href="#gift">Gifts</a><a href="#club">Club</a>
+    </nav>
+    <button popovertarget="menu" class="quiet small-only">Menu</button>
+    <button id="open-find" class="quiet">Search</button>
+    <button id="open-saved" class="quiet wide-only">Saved <span id="saved-count">0</span></button>
+    <button id="open-bag" class="solid">Bag <span id="bag-count">0</span></button>
+  </header>
+
+  <div id="menu" popover>
+    <ul id="menu-cats"></ul>
+    <ul class="menu-links">
+      <li><a href="#worlds">Worlds</a></li><li><a href="#crew">Crew</a></li><li><a href="#build">Build</a></li><li><a href="#gift">Gifts</a></li><li><a href="#club">Club</a></li>
+      <li><button id="open-saved-menu" class="bare">Saved sets</button></li><li><button id="sound" class="bare">Sound on</button></li>
+    </ul>
+  </div>
+
+  <div class="names" aria-hidden="true">
+    <div class="name" data-at="1"><span>Sunday</span><span>Whale</span></div>
+    <div class="name" data-at="2"><span>Snail</span><span>Express</span></div>
+    <div class="name" data-at="3"><span>Toadstool</span><span>Flat</span></div>
+    <div class="name" data-at="4"><span>Burnt</span><span>Toast</span></div>
+  </div>
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <main>
+    <section id="top" class="hero" data-scene data-knock>
+      <h1>Plonk</h1>
+      <p class="lead">Chunky blocks with a plus on top. Build it, knock it over, build something else.</p>
+      <div class="row"><a class="solid" href="#shop">Shop the sets</a><a class="quiet" href="#build">Try building</a></div>
+      <p class="hint">Click the blocks to knock them over</p>
+    </section>
+
+    <section id="worlds" class="world" data-scene data-knock data-set="whale"><div class="panel">
+      <h2 class="sr">Sunday Whale</h2>
+      <p>Spends six days a week at the bottom of the bath. Comes up on Sunday for air and biscuits.</p>
+      <p class="facts"></p><button class="buy"></button>
+    </div></section>
+    <section class="world" data-scene data-knock data-set="snail"><div class="panel">
+      <h2 class="sr">Snail Express</h2>
+      <p>Your parcel is on its way. It has been on its way since March. The shell lifts off for storage.</p>
+      <p class="facts"></p><button class="buy"></button>
+    </div></section>
+    <section class="world" data-scene data-knock data-set="toadstool"><div class="panel">
+      <h2 class="sr">Toadstool Flat</h2>
+      <p>One bedroom, round walls, lights on late. The neighbours are mostly moths.</p>
+      <p class="facts"></p><button class="buy"></button>
+    </div></section>
+    <section class="world" data-scene data-knock data-set="toaster"><div class="panel">
+      <h2 class="sr">Burnt Toast</h2>
+      <p>Always a bit too pleased with itself. Pull the side lever and breakfast jumps.</p>
+      <p class="facts"></p><button class="buy"></button>
+    </div></section>
+
+    <section id="crew" class="crew" data-scene data-knock>
+      <h2>Meet the crew</h2>
+      <p id="crew-line" class="lead" aria-live="polite">They test every set by sitting on it.</p>
+      <div class="crew-names"><button data-crew>Pip</button><button data-crew>Odette</button><button data-crew>Gus</button><button data-crew>Mr Lark</button><button data-crew>Bean</button></div>
+    </section>
+
+    <section id="build" class="build" data-scene>
+      <div id="plate" tabindex="0" role="application" aria-label="Building plate. Arrow keys choose a spot, Enter places a block." aria-describedby="block-count"></div>
+      <div class="panel">
+        <h2>Your turn</h2>
+        <p>Choose a spot to stack a block. Drag to walk around it. We'll keep your build here for next time.</p>
+        <fieldset id="swatches"><legend class="sr">Block colour</legend></fieldset>
+        <div class="row"><button id="remove" class="quiet" aria-pressed="false">Remove blocks</button><button id="undo" class="quiet">Undo</button><button id="clear" class="quiet">Clear</button></div>
+        <p id="block-count" class="facts" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="shop" class="shop" data-scene>
+      <h2>Pick a box</h2>
+      <p class="lead">Sweep across a set to spin it. Open it to build it layer by layer.</p>
+      <ul id="cats" aria-label="Categories"></ul>
+      <form id="finder">
+        <label>Builder's age <select name="age"><option value="0">Any age</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="99">9 or older</option></select></label>
+        <label>Price <select name="under"><option value="0">Any price</option><option value="35">Under $35</option><option value="50">Under $50</option><option value="65">Under $65</option></select></label>
+        <label>Sort by <select name="sort"><option value="">Our picks</option><option value="price">Lowest price</option><option value="blocks">Most blocks</option><option value="name">Name</option></select></label>
+        <p id="found" role="status"></p>
+      </form>
+      <div id="none" hidden><h3>Nothing fits all of that</h3><p>Try a higher price or another category.</p><button id="reset" class="solid">Show every set</button></div>
+      <ul id="sets"></ul>
+    </section>
+
+    <section id="gift" class="gift" data-scene data-knock>
+      <form id="gift-form">
+        <h2>Let them choose</h2>
+        <p class="lead">A gift card that never runs out and never needs batteries.</p>
+        <fieldset><legend class="sr">Gift card amount</legend>
+          <label><input type="radio" name="amount" value="25">$25</label>
+          <label><input type="radio" name="amount" value="50" checked>$50</label>
+          <label><input type="radio" name="amount" value="100">$100</label>
+        </fieldset>
+        <button class="solid">Add gift card to bag</button>
+      </form>
+    </section>
+
+    <section id="club" class="club" data-scene data-knock>
+      <div>
+        <h2>Five stamps, one gold block</h2>
+        <p class="lead">Open any set and build it layer by layer to the top. Each different set you finish stamps your card. Fill the card and a gold block joins your building plate.</p>
+        <ol id="card" aria-label="Your stamp card"></ol>
+        <p id="card-note" class="facts" role="status"></p>
+        <a class="solid" href="#shop">Find a set to build</a>
+      </div>
+    </section>
+  </main>
+
+  <footer data-scene data-knock>
+    <h2>Mind your feet</h2>
+    <button id="tidy" class="solid">Tidy up and start again</button>
+    <p>Plonk is a made-up toy company. Nothing here is really for sale.</p>
+  </footer>
+
+  <dialog id="bag" class="drawer" aria-labelledby="bag-title">
+    <div>
+      <h2 id="bag-title">Your bag</h2>
+      <p id="bag-empty">Nothing in here yet. Add a set and it will wait for you.</p>
+      <ul id="bag-list"></ul>
+      <p id="bag-total"></p>
+      <form method="dialog"><button id="bag-close" class="solid">Keep looking</button></form>
+    </div>
+  </dialog>
+  <dialog id="saved" class="drawer" aria-labelledby="saved-title"><div>
+    <h2 id="saved-title">Saved sets</h2>
+    <p id="saved-empty">Nothing saved yet. Press Save on a set to keep it here.</p>
+    <ul id="saved-list" class="results"></ul>
+    <form method="dialog"><button class="solid">Close</button></form>
+  </div></dialog>
+
+  <dialog id="find" class="drawer" aria-labelledby="find-title"><div>
+    <h2 id="find-title">Search</h2>
+    <input id="query" type="search" aria-label="Search sets" placeholder="Try frog, kitchen or tree" autocomplete="off">
+    <p id="find-note" role="status"></p>
+    <ul id="find-list" class="results"></ul>
+    <form method="dialog"><button class="solid">Close</button></form>
+  </div></dialog>
+
+  <dialog id="product" aria-labelledby="product-name">
+    <canvas id="viewer" tabindex="0" role="img" aria-label="3D model. Drag or use the arrow keys to turn it."></canvas>
+    <div class="product-info">
+      <form method="dialog"><button class="quiet" autofocus>Back to the shop</button></form>
+      <h2 id="product-name"></h2>
+      <p id="product-text" class="lead"></p>
+      <p id="product-facts" class="facts"></p>
+      <div class="row"><button id="product-buy" class="buy"></button><button id="product-save" class="quiet"></button></div>
+      <fieldset id="steps">
+        <legend>Build it yourself</legend>
+        <div class="row"><button type="button" id="play" class="quiet">Build it</button><button type="button" id="apart" class="quiet" aria-pressed="false">Pull it apart</button></div>
+        <input id="step" type="range" min="0" step="1" aria-label="Building step">
+        <p id="step-note" role="status"></p>
+        <ul id="parts" aria-label="Blocks in this step"></ul>
+      </fieldset>
+    </div>
+  </dialog>
+  <p id="toast" role="status" popover="manual"></p>
+  <svg id="plus" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9z"/></svg>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
